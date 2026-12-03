@@ -43,13 +43,13 @@ export const LinearGradient: CanvasShaderType<
         Math.abs(nHeight * Math.cos(angle))) *
       0.5;
 
-    this.computed = {
-      x0: line * Math.cos(angle) + nWidth * 0.5,
-      y0: line * Math.sin(angle) + nHeight * 0.5,
-      x1: line * Math.cos(angle + Math.PI) + nWidth * 0.5,
-      y1: line * Math.sin(angle + Math.PI) + nHeight * 0.5,
-      colors: this.props!.colors.map((value) => this.toColorString(value)),
-    };
+    this.computed.x0 = line * Math.cos(angle) + nWidth * 0.5;
+    this.computed.y0 = line * Math.sin(angle) + nHeight * 0.5;
+    this.computed.x1 = line * Math.cos(angle + Math.PI) + nWidth * 0.5;
+    this.computed.y1 = line * Math.sin(angle + Math.PI) + nHeight * 0.5;
+    this.computed.colors = this.props!.colors.map((value) =>
+      this.toColorString(value),
+    );
   },
   render(ctx, node, renderContext) {
     renderContext();
