@@ -47,14 +47,14 @@ export const RadialGradient: CanvasShaderType<
       scaleY = pHeight / pWidth;
     }
 
-    this.computed = {
-      pivotX: props.pivot[0] * node.w,
-      pivotY: props.pivot[1] * node.h,
-      scaleX,
-      scaleY,
-      size: Math.min(pWidth, pHeight),
-      colors: props.colors.map((value) => this.toColorString(value)),
-    };
+    this.computed.pivotX = props.pivot[0] * node.w;
+    this.computed.pivotY = props.pivot[1] * node.h;
+    this.computed.scaleX = scaleX;
+    this.computed.scaleY = scaleY;
+    this.computed.size = Math.min(pWidth, pHeight);
+    this.computed.colors = props.colors.map((value) =>
+      this.toColorString(value),
+    );
   },
   render(ctx, node, renderContext) {
     renderContext();
