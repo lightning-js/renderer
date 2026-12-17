@@ -82,7 +82,7 @@ describe('SDF lazy font loading', () => {
 
     const texture = {
       state: 'loaded',
-      setRenderableOwner: vi.fn(),
+      load: vi.fn(),
       preventCleanup: false,
       on: vi.fn(),
     };
@@ -129,7 +129,7 @@ describe('SDF lazy font loading', () => {
 
     const texture = {
       state: 'loaded',
-      setRenderableOwner: vi.fn(),
+      load: vi.fn(),
       preventCleanup: false,
     };
     stage.txManager.createTexture = vi.fn().mockReturnValue(texture);

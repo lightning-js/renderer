@@ -341,12 +341,12 @@ export abstract class Texture extends EventEmitter {
     }
   }
 
-  load(): void {
+  load(priority?: boolean): void {
     if (this.retryCount > this.maxRetryCount) {
       // We've exceeded the max retry count, do not attempt to load again
       return;
     }
-    this.txManager.loadTexture(this);
+    this.txManager.loadTexture(this, priority);
   }
 
   /**
