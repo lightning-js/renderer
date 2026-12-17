@@ -422,7 +422,7 @@ export interface FontHandler {
   ) => void;
   type: 'canvas' | 'sdf';
   isFontLoaded: (fontFamily: string) => boolean;
-  loadFont: (stage: Stage, options: FontLoadOptions) => Promise<void>;
+  loadFont: (stage: Stage, options: FontLoadOptions) => void;
   /**
    * Start loading a previously registered font family if it hasn't started.
    *

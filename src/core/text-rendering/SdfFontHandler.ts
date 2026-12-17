@@ -302,10 +302,10 @@ export const canRenderFont = (trProps: TrProps): boolean => {
  * @param {string} options.atlasUrl - PNG atlas texture URL
  * @param {FontMetrics} options.metrics - Optional font metrics
  */
-export const loadFont = async (
+export const loadFont = (
   _stage: Stage,
   options: FontLoadOptions,
-): Promise<void> => {
+) => {
   const { fontFamily, atlasUrl, atlasDataUrl, metrics } = options;
   // Early return if already loaded
   if (fontCache.get(fontFamily) !== undefined) {
@@ -334,12 +334,12 @@ export const loadFont = async (
  * drawing). Unlike {@link loadFont}, this resolves only after the atlas is
  * decoded, uploaded, and processed.
  */
-export const preloadFont = async (
+export const preloadFont = (
   stage: Stage,
   options: FontLoadOptions,
 ): Promise<void> => {
-  await loadFont(stage, options);
-  await ensureLoaded(stage, options.fontFamily);
+  loadFont(stage, options);
+  return ensureLoaded(stage, options.fontFamily);
 };
 
 /**
