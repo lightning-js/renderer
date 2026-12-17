@@ -103,10 +103,10 @@ const processFontData = (
  * explicit {@link preloadFont}, so registered fonts that are never rendered
  * cost nothing.
  */
-export const loadFont = async (
+export const loadFont = (
   _stage: Stage,
   options: FontLoadOptions,
-): Promise<void> => {
+) => {
   const { fontFamily, fontUrl, metrics } = options;
 
   // If already loaded, return immediately
@@ -129,12 +129,12 @@ export const loadFont = async (
  * drawing). Unlike {@link loadFont}, this resolves only after the `FontFace`
  * is fetched and processed.
  */
-export const preloadFont = async (
+export const preloadFont = (
   stage: Stage,
   options: FontLoadOptions,
 ): Promise<void> => {
-  await loadFont(stage, options);
-  await ensureLoaded(stage, options.fontFamily);
+  loadFont(stage, options);
+  return ensureLoaded(stage, options.fontFamily);
 };
 
 /**
