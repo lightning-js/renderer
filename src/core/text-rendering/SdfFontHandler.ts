@@ -405,8 +405,8 @@ const ensureLoaded = (stage: Stage, fontFamily: string): Promise<void> => {
         premultiplyAlpha: false,
       });
 
-      atlasTexture.setRenderableOwner(fontFamily, true);
       atlasTexture.preventCleanup = true; // Prevent automatic cleanup
+      atlasTexture.load(true);
 
       if (atlasTexture.state === 'loaded') {
         // If already loaded, process immediately
